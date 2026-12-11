@@ -1,0 +1,13 @@
+{
+  "name": "fluid-toy",
+  "version": "1.0.0",
+  "description": "Ink on water: an interactive fluid tray with marbling tools and a real incompressible solver",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "experiments": "node experiments/run.js",
+    "serve": "python3 -m http.server 8000"
+  }
+}
