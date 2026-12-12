@@ -41,6 +41,7 @@ const image = ctx.createImageData(NX * SCALE, NY * SCALE);
 
 for (const t of TOOLS) {
   const b = document.createElement('button');
+  b.type = 'button';
   b.dataset.tool = t.id;
   b.setAttribute('aria-keyshortcuts', t.key.toUpperCase());
   b.innerHTML = '<span></span><kbd></kbd>';
@@ -52,6 +53,7 @@ for (const t of TOOLS) {
 
 INKS.forEach((ink, k) => {
   const b = document.createElement('button');
+  b.type = 'button';
   b.className = 'pot';
   b.dataset.ink = k;
   b.setAttribute('aria-keyshortcuts', String(k + 1));
@@ -64,6 +66,7 @@ INKS.forEach((ink, k) => {
 
 for (const [key, s] of Object.entries(SCENES)) {
   const b = document.createElement('button');
+  b.type = 'button';
   b.dataset.scene = key;
   b.textContent = s.label;
   b.addEventListener('click', () => loadScene(key));
@@ -81,7 +84,6 @@ function pickTool(id) {
 function pickInk(k) {
   state.ink = k;
   for (const b of $('pots').children) b.setAttribute('aria-pressed', String(Number(b.dataset.ink) === k));
-  document.documentElement.style.setProperty('--accent', `rgb(${INKS[k].rgb.join(',')})`);
 }
 
 function syncBath() {
@@ -130,7 +132,9 @@ for (const r of document.querySelectorAll('input[name="view"]')) {
 
 function setRunning(on) {
   state.running = on;
-  $('play').textContent = on ? 'Pause' : 'Play';
+  const b = $('play');
+  b.classList.toggle('running', on);
+  b.querySelector('span').textContent = on ? 'Pause' : 'Play';
 }
 $('play').addEventListener('click', () => setRunning(!state.running));
 $('clear').addEventListener('click', () => {
@@ -251,8 +255,9 @@ function frame(now) {
   ctx.putImageData(image, 0, 0);
   if (now - lastStatus > 250) {
     const s = f.lastSolve;
-    $('status').textContent = `${names[f.solver]} used ${s.iterations} iterations and left ` +
-      `${(s.residual * 100).toPrecision(2)}% of the divergence. A step takes ${stepMs.toFixed(1)} ms.`;
+    $('stat-iter').textContent = String(s.iterations);
+    $('stat-res').textContent = `${(s.residual * 100).toPrecision(2)}%`;
+    $('stat-ms').textContent = `${stepMs.toFixed(1)} ms`;
     lastStatus = now;
   }
   requestAnimationFrame(frame);

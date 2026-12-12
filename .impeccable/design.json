@@ -1,0 +1,113 @@
+{
+ "schemaVersion": 2,
+ "generatedAt": "2026-12-12T19:30:43.597137+00:00",
+ "title": "Design System: Ink on water",
+ "extensions": {
+  "colorMeta": {
+   "water-teal": {
+    "role": "primary",
+    "displayName": "Water Teal",
+    "canonical": "#3bb8a8",
+    "tonalRamp": [
+     "#02231f",
+     "#18322f",
+     "#1d5a52",
+     "#2a8a7e",
+     "#33a596",
+     "#3bb8a8",
+     "#8fdcd1",
+     "#dff5f2"
+    ]
+   },
+   "bg": {
+    "role": "neutral",
+    "displayName": "Stage Black",
+    "canonical": "#0d1117",
+    "tonalRamp": [
+     "#0d1117",
+     "#151b23",
+     "#1c232d",
+     "#262e39",
+     "#353f4c",
+     "#808b99",
+     "#c9d1d9",
+     "#e6edf3"
+    ]
+   }
+  },
+  "shadows": [
+   {
+    "name": "pot-ring",
+    "value": "0 0 0 2px #151b23, 0 0 0 3px #e6edf3",
+    "purpose": "Selected ink pot."
+   }
+  ],
+  "motion": [
+   {
+    "name": "control-ease",
+    "value": "120ms ease-out",
+    "purpose": "Button and switch colour changes."
+   }
+  ],
+  "breakpoints": [
+   {
+    "name": "stack",
+    "value": "1000px"
+   },
+   {
+    "name": "narrow",
+    "value": "560px"
+   }
+  ]
+ },
+ "components": [
+  {
+   "name": "Tool Row",
+   "kind": "nav",
+   "refersTo": "tool-row",
+   "description": "A tool with its key.",
+   "html": "<button class=\"ds-tool on\"><span>Comb</span><kbd>C</kbd></button>",
+   "css": ".ds-tool{display:flex;justify-content:space-between;width:176px;padding:7px 10px;border:1px solid transparent;border-radius:6px;background:none;color:#e6edf3;font:14px system-ui,sans-serif;cursor:pointer}.ds-tool kbd{padding:0 4px;border:1px solid #353f4c;border-radius:3px;color:#8b96a3;font:11px system-ui}.ds-tool:hover{background:#1c232d}.ds-tool.on{background:rgba(59,184,168,.13);border-color:rgba(59,184,168,.5)}.ds-tool.on kbd{color:#55cfbf}.ds-tool:focus-visible{outline:2px solid #6ca4f8;outline-offset:2px}"
+  },
+  {
+   "name": "Primary Button",
+   "kind": "button",
+   "refersTo": "button-primary",
+   "description": "Play when paused.",
+   "html": "<button class=\"ds-btn-primary\">Play</button>",
+   "css": ".ds-btn-primary{background:#3bb8a8;color:#02231f;border:0;border-radius:6px;padding:9px 18px;font:600 14px system-ui,sans-serif;cursor:pointer}.ds-btn-primary:hover{background:#55cfbf}.ds-btn-primary:focus-visible{outline:2px solid #6ca4f8;outline-offset:2px}"
+  },
+  {
+   "name": "Ink Pot",
+   "kind": "custom",
+   "description": "Picks an ink.",
+   "html": "<button class=\"ds-pot\"><span class=\"w\"></span>Indigo</button>",
+   "css": ".ds-pot{display:inline-flex;align-items:center;gap:8px;padding:5px 10px 5px 6px;border:1px solid #353f4c;border-radius:6px;background:#1c232d;color:#e6edf3;font:14px system-ui,sans-serif;cursor:pointer}.ds-pot .w{width:16px;height:16px;border-radius:50%;background:#2b3a8f;box-shadow:0 0 0 2px #151b23,0 0 0 3px #e6edf3}.ds-pot:focus-visible{outline:2px solid #6ca4f8}"
+  }
+ ],
+ "narrative": {
+  "northStar": "The Instrument Bench",
+  "overview": "A three-column workbench around one tray. The tool rail sits left, the 16:9 tray centre is the largest thing on the page, and the inspector on the right holds scenes, the view switch, the bath settings and the pressure solver with its live numbers. The tray's light paper ground and the inks are the only real colour. The craft bar is Chrome DevTools and Observable. The earlier paper-marbler's-studio look (Alegreya serif, paper tones) was replaced by this category standard, shared with Caden's other project pages.",
+  "keyCharacteristics": [
+   "Colour belongs to the inks; the UI is neutral.",
+   "Teal marks the selected tool and scene, an echo of water.",
+   "The solver is inspectable: iterations, divergence left and step time update live."
+  ],
+  "rules": [
+   {
+    "name": "Inks Own the Colour Rule",
+    "body": "No UI surface uses a saturated colour except teal for selection and blue for focus; ink pots show their ink as a 16px well.",
+    "section": "colors"
+   }
+  ],
+  "dos": [
+   "Do keep the tray the largest surface at 16:9.",
+   "Do show each tool's keyboard key.",
+   "Do keep solver numbers in tabular figures with units."
+  ],
+  "donts": [
+   "Don't give UI chrome saturated colour; the inks need the contrast.",
+   "Don't wrap panes in cards or shadows."
+  ]
+ }
+}

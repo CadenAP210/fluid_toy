@@ -4,7 +4,7 @@
 
 ![the app](results/app.jpg)
 
-*The starting "stone" pattern after one comb pass left to right and one top to bottom.*
+*The starting drops after one pass of the comb from left to right.*
 
 ## Running it
 

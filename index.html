@@ -3,91 +3,99 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
   <title>Ink on water</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;800&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <meta name="description" content="A marbling tray on a real incompressible fluid solver: drop ink, pull it with a stylus or comb, and look at the solver's workings.">
   <link rel="stylesheet" href="web/style.css">
 </head>
 <body>
-  <header class="masthead">
-    <h1>Ink on water</h1>
-    <p class="lede">A tray of water you can drop ink into and pull through with a stylus or a comb, the way paper marblers do. Underneath it is a real fluid solver; the panel on the right lets you look at its workings.</p>
+  <header class="topbar">
+    <div class="ident">
+      <h1>Ink on water</h1>
+      <p class="sub">Drop ink and pull it with a stylus or a comb, the way paper marblers do. Underneath is a real fluid solver.</p>
+    </div>
+    <div class="transport">
+      <button id="play" class="primary running" type="button" aria-keyshortcuts="Space">
+        <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path class="play-shape" d="M4.5 2.8v10.4L13 8z"/><path class="pause-shape" d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/></svg>
+        <span>Pause</span>
+      </button>
+      <button id="clear" class="quiet" type="button">Clear ink</button>
+    </div>
   </header>
 
-  <main>
+  <main class="workbench">
     <nav class="rail" aria-label="Tools">
-      <h2>Tools</h2>
-      <div class="tools" id="tools" role="group" aria-label="Tool"></div>
+      <h2 id="tools-h">Tools</h2>
+      <div class="tools" id="tools" role="group" aria-labelledby="tools-h"></div>
       <div class="tool-options">
-        <label for="size">Size <output id="size-out"></output></label>
+        <label class="slider" for="size"><span>Size</span><output id="size-out"></output></label>
         <input type="range" id="size" min="1" max="12" step="0.5" value="3">
-        <div id="comb-options">
-          <label for="tines">Comb tines <output id="tines-out"></output></label>
+        <div id="comb-options" class="comb-options">
+          <label class="slider" for="tines"><span>Comb tines</span><output id="tines-out"></output></label>
           <input type="range" id="tines" min="2" max="16" value="7">
-          <label for="spacing">Tine spacing <output id="spacing-out"></output></label>
+          <label class="slider" for="spacing"><span>Tine spacing</span><output id="spacing-out"></output></label>
           <input type="range" id="spacing" min="3" max="16" value="7">
         </div>
       </div>
     </nav>
 
-    <section class="tray-area" aria-label="Tray">
+    <section class="stage" aria-label="Tray">
       <div class="tray">
         <canvas id="tray" aria-label="The tray. Drag or click to use the selected tool."></canvas>
       </div>
-      <div class="under">
+      <div class="status-bar">
         <div class="pots" id="pots" role="group" aria-label="Ink colour"></div>
-        <div class="actions">
-          <button id="play" aria-keyshortcuts="Space">Pause</button>
-          <button id="clear">Clear ink</button>
-        </div>
+        <p class="note" id="note"></p>
       </div>
-      <p class="note" id="note"></p>
     </section>
 
-    <aside class="panel">
-      <section aria-labelledby="scene-h">
+    <aside class="inspector" aria-label="Scene and solver">
+      <section class="pane" aria-labelledby="scene-h">
         <h2 id="scene-h">Scenes</h2>
         <div class="scenes" id="scenes"></div>
       </section>
 
-      <section aria-labelledby="bath-h">
-        <h2 id="bath-h">Bath</h2>
-        <label for="thick">Thickness <output id="thick-out"></output></label>
-        <input type="range" id="thick" min="0" max="5" step="0.05" value="2.5">
-        <p class="hint">Thick baths stop moving soon after you stop stirring, which is what lets marbled patterns hold still.</p>
-        <label for="swirl">Swirl boost <output id="swirl-out"></output></label>
-        <input type="range" id="swirl" min="0" max="10" step="0.5" value="0">
-        <p class="hint">Vorticity confinement: puts back small eddies that the solver's rounding smears out.</p>
-      </section>
-
-      <section aria-labelledby="view-h">
+      <section class="pane" aria-labelledby="view-h">
         <h2 id="view-h">Show</h2>
-        <div class="views" role="radiogroup" aria-labelledby="view-h">
-          <label><input type="radio" name="view" value="ink" checked> Ink</label>
-          <label><input type="radio" name="view" value="speed"> Speed</label>
-          <label><input type="radio" name="view" value="swirl"> Swirl (vorticity)</label>
-          <label><input type="radio" name="view" value="pressure"> Pressure</label>
-        </div>
+        <fieldset class="segmented views" aria-labelledby="view-h">
+          <label><input type="radio" name="view" value="ink" checked><span>Ink</span></label>
+          <label><input type="radio" name="view" value="speed"><span>Speed</span></label>
+          <label><input type="radio" name="view" value="swirl"><span>Swirl</span></label>
+          <label><input type="radio" name="view" value="pressure"><span>Pressure</span></label>
+        </fieldset>
+        <p class="hint">Press V to cycle. Swirl is vorticity.</p>
       </section>
 
-      <section aria-labelledby="solver-h">
+      <section class="pane" aria-labelledby="bath-h">
+        <h2 id="bath-h">Bath</h2>
+        <label class="slider" for="thick"><span>Thickness</span><output id="thick-out"></output></label>
+        <input type="range" id="thick" min="0" max="5" step="0.05" value="2.5">
+        <p class="hint">A thick bath stops soon after you stop stirring, so marbled patterns hold still.</p>
+        <label class="slider" for="swirl"><span>Swirl boost</span><output id="swirl-out"></output></label>
+        <input type="range" id="swirl" min="0" max="10" step="0.5" value="0">
+        <p class="hint">Vorticity confinement: puts back small eddies the solver's rounding smears out.</p>
+      </section>
+
+      <section class="pane" aria-labelledby="solver-h">
         <h2 id="solver-h">Pressure solver</h2>
-        <select id="solver" aria-label="Pressure solver">
+        <select id="solver" aria-labelledby="solver-h">
           <option value="pcg" selected>Conjugate gradient (MIC)</option>
           <option value="sor">Red-black SOR</option>
           <option value="jacobi">Jacobi</option>
         </select>
-        <label for="iters">Iterations per frame, at most <output id="iters-out"></output></label>
+        <label class="slider" for="iters"><span>Iterations per frame, at most</span><output id="iters-out"></output></label>
         <input type="range" id="iters" min="1" max="200" value="25">
-        <p class="status" id="status" aria-live="off"></p>
+        <dl class="readouts" aria-live="off">
+          <div><dt>Iterations</dt><dd id="stat-iter">–</dd></div>
+          <div><dt>Divergence left</dt><dd id="stat-res">–</dd></div>
+          <div><dt>Step time</dt><dd id="stat-ms">–</dd></div>
+        </dl>
       </section>
+
+      <p class="about">Keys: S stylus, C comb, D drop, B ink brush, H heat, W wall, E erase wall, 1–4 pick an ink, Space pauses, V changes the view. Experiments and write-up on <a href="https://github.com/CadenAP210/fluid_toy">GitHub</a>.</p>
     </aside>
   </main>
 
-  <footer>
-    <p>Keys: S stylus, C comb, D drop, B ink brush, H heat, W wall, E erase wall, 1–4 pick an ink, Space pauses, V changes what's shown. Source and experiments on <a href="https://github.com/CadenAP210/fluid_toy">GitHub</a>.</p>
-  </footer>
   <script type="module" src="web/app.js"></script>
 </body>
 </html>
